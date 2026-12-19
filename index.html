@@ -2,6 +2,11 @@
 <html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d3e8fb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FABIGO">
 <title>Déménagement et transport dans le 83, le 13 et le 06 | FABIGO</title>
 <meta name="description" content="Fabigo vous propose un camion de 13m3 entièrement équipé (rampe, chariot, diable, sangles, couvertures) idéal pour vos déménagements et livraisons de mobilier, literie, électroménager, colis... Départs du 83, 13 et 06 vers toute la France.">
 <link rel="icon" href="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1024%2Cheight=1024/image/556697885/48035976-b8fe-4568-84a6-8551ef55ee89.png">
@@ -189,6 +194,115 @@ footer .bot{border-color:rgba(255,255,255,.18)}
 @media(max-width:520px){.gal,.f{grid-template-columns:1fr}.icons a:nth-child(3){display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+
+/* ===== Pages toujours affichées (plus de 3 traits) + galerie 3 par 3, sur tous les écrans mobiles/tablettes ===== */
+.gal{grid-template-columns:repeat(3,1fr)!important}
+@media (max-width:1120px){
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+.burger,label.burger{display:none!important}
+.top .w{grid-template-columns:auto 1fr;grid-template-rows:auto auto;min-height:0;gap:6px 10px;padding-top:6px;padding-bottom:6px}
+.logo img{height:52px}
+.icons{order:2;justify-self:end}
+.menu{position:static;display:block!important;grid-column:1/-1;order:3;border:0;background:none;overflow:visible;justify-self:stretch}
+.menu ul{padding:0;min-width:0;gap:4px;justify-content:stretch}
+.menu li{flex:1 1 0;min-width:0}
+.menu a{min-width:0;height:100%;padding:5px 2px;font-size:.6rem;white-space:normal;gap:3px;border-radius:9px}
+.menu a svg{width:17px;height:17px}
+.icons a:nth-child(3){display:none}
+.gal{gap:10px}
+.gal figure{padding:5px}
+}
+/* ===== VERSION APP MOBILE PAYSAGE : menu toujours affiché, photo de fond visible ===== */
+@media (orientation:landscape) and (max-height:560px){
+html{background:#061a35;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+/* Photo fixe derrière toute la page (fiable sur iPhone / Android) */
+html::before{content:"";position:fixed;inset:0;z-index:-1;background:url("https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556699817/da09ebcb-665e-4068-bc5e-cc8d1a6c8313.jpg") center/cover no-repeat}
+body{background:none;font-size:.95rem;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body::after{background:rgba(6,26,53,.18)}
+.w{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+
+/* En-tête compact : logo + pages affichées + icônes */
+.top .w{min-height:56px;padding-top:4px;padding-bottom:4px;gap:8px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto}
+.menu{grid-column:auto!important;order:2}.icons{order:3}
+.logo img{height:46px}
+.burger{display:none!important}
+.menu{position:static;display:block;border:0;background:none;overflow:visible;justify-self:stretch}
+.menu ul{padding:0;min-width:0;gap:4px;justify-content:stretch}
+.menu li{flex:1 1 0;min-width:0}
+.menu a{min-width:0;height:100%;min-height:40px;flex-direction:row;gap:5px;padding:5px 6px;font-size:.66rem;white-space:normal;border-radius:9px}
+.menu a svg{width:16px;height:16px}
+.icons{gap:6px}.icons a{width:34px;height:34px}.icons svg{width:17px;height:17px}
+.icons a:nth-child(3){display:none}
+
+/* Bandeau titre sur une ligne */
+.sub-head{padding:8px 0}
+.sub-head .w{display:flex;align-items:baseline;justify-content:center;gap:6px 18px;flex-wrap:wrap}
+.sub-head .brand-big{margin:0;font-size:1.9rem}
+.sub-head p{font-size:1.05rem}
+
+/* Photo bien visible à l'accueil */
+.hero{background:transparent;padding:0;min-height:calc(100vh - 140px);min-height:calc(100svh - 140px)}
+
+/* Sections plus compactes et plus transparentes */
+section{padding:26px 0;background:rgba(6,26,53,.3)}
+section.alt{background:rgba(6,26,53,.4)}
+h2{font-size:1.35rem;margin-bottom:10px}
+section h2:after{width:44px;height:3px;margin-top:8px}
+.desc-big{font-size:1rem;line-height:1.55}
+.row,.contact{grid-template-columns:1fr 1fr;gap:24px}
+.contact{grid-template-columns:.9fr 1.1fr}
+.row.rev .pic{order:2}
+.row .pic{aspect-ratio:16/10}
+.row .zone-pic{aspect-ratio:auto}
+.zone-pic img{max-height:75vh;object-fit:contain}
+.subs{grid-template-columns:1fr;margin-top:0;max-width:none;gap:0}
+.subs .it{padding:12px;gap:10px}.subs h3{font-size:1.05rem;margin:0}
+.gal{grid-template-columns:repeat(3,1fr)!important;gap:10px;margin-top:16px}
+.gal figure{padding:5px}
+
+/* Formulaire */
+.f{grid-template-columns:1fr 1fr;gap:10px}
+label{margin:8px 0 3px;font-size:.85rem}
+input,select,textarea{padding:8px 10px!important}
+.step-box{margin-top:10px;padding:10px 12px}
+.btn{width:auto;padding:12px 22px}
+.band{padding:18px 0}.band h2{font-size:1.05rem}.band h2:after{display:none}
+.band .w{flex-wrap:nowrap}
+
+/* Pied de page */
+footer{padding:20px 0 16px}
+footer .g{grid-template-columns:auto 1fr;gap:16px}
+footer img{height:52px}
+footer .bot{flex-direction:row}
+.lightbox img{max-height:80vh}
+}
+
+/* ===== Version app mobile : fond bleu clair (à la place de la photo) ===== */
+@media (max-width:1120px),(orientation:landscape) and (max-height:560px){
+:root{--bleu-clair:#d3e8fb}
+html,body{background:var(--bleu-clair)!important}
+html::before{content:none!important}
+body::after{background:transparent!important}
+.hero{min-height:0!important;height:0;padding:0!important;overflow:hidden}
+.sub-head,.sub-head .brand-big,.sub-head p{color:#082b5c;text-shadow:none}
+section,section.alt{color:var(--ink)}
+section{background:transparent}
+section.alt{background:rgba(255,255,255,.45)}
+section h2{color:#082b5c}
+.row p,.lead,.subs p{color:#1d3557}
+.desc-big{color:#10233f!important;text-shadow:none}
+.lead a{color:#082b5c}
+.contact .info{background:#fff;color:#10233f;box-shadow:0 5px 16px rgba(13,42,76,.1)}
+.contact .info b,.contact .info .mail-blanc{color:#10233f}
+.step-box{background:rgba(255,255,255,.65);border-color:#b4cfeb}
+.step-box h3{color:#082b5c}
+label{color:#10233f}
+.photo-note{color:#10233f}
+.photo-note a{color:#082b5c}
+.btn.o{color:#082b5c!important;border-color:#082b5c;background:transparent}
+.gal figure{border-color:#b4cfeb}
+}
 </style>
 </head><body>
 <header class="top"><div class="w">
@@ -212,10 +326,8 @@ footer .bot{border-color:rgba(255,255,255,.18)}
 </div></div></div>
 
 <section id="demenagement"><div class="w">
-<div class="row"><div><h2>Déménagements</h2><p class="desc-big" style="margin-top:20px!important">Fabigo vous propose un camion de 13m3 entièrement équipé (rampe, chariot, diable, sangles, couvertures) idéal pour vos déménagements et livraisons de mobilier, literie, électroménager, colis...<br>Départs du 83, 13 et 06 vers toute la France.</p></div></div>
-<div class="subs">
-<div class="it"><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556703058/375d4575-a8d2-4a0c-96c6-66fcbdbd1e2a.jpg" alt="Camion de 13 m³"></div><div><h3>Camion de 13 m³</h3></div></div>
-</div></div></section>
+<div class="row"><div><h2>Déménagements</h2><p class="desc-big" style="margin-top:20px!important">Fabigo vous propose un camion de 13m3 entièrement équipé (rampe, chariot, diable, sangles, couvertures) idéal pour vos déménagements et livraisons de mobilier, literie, électroménager, colis...<br>Départs du 83, 13 et 06 vers toute la France.</p></div><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556703058/375d4575-a8d2-4a0c-96c6-66fcbdbd1e2a.jpg" alt="Camion de 13 m³"></div></div>
+</div></section>
 
 <section class="alt" id="livraisons"><div class="w">
 <div class="row"><div><h2>Livraisons / Transports</h2><p class="desc-big" style="margin-top:20px!important">Fabigo vous propose également le camion benne pour vos ramassages de déchets verts, gravats, encombrants, débarras (maison / appartement / garage / cave) et livraisons de matériaux en tout genre pour particuliers et professionnels.</p></div><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1200%2Cheight=1600/image/556703063/520b5060-bd84-4136-9ae0-ed3918d927b3.jpg" alt="Livraisons / Transports"></div></div>
@@ -320,7 +432,7 @@ var sections=sectionIds.map(function(id){return $(id)}).filter(Boolean);
 var ticking=false;
 function syncByScroll(){ticking=false;
 if(Date.now()<manualLockUntil)return;
-var headerOffset=(window.innerWidth<=1120?104:124)+48;
+var headerOffset=document.querySelector('.top').offsetHeight+48;
 var best=sections[0];
 if((window.scrollY||window.pageYOffset||0)<80){best=sections[0]}
 else{sections.forEach(function(sec){if(sec.getBoundingClientRect().top<=headerOffset)best=sec})}
