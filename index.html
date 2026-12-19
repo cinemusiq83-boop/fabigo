@@ -13,7 +13,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 124px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{position:relative;margin:0;background-color:#061a35;background-image:url("https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556699817/da09ebcb-665e-4068-bc5e-cc8d1a6c8313.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:400 1.0625rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{position:relative;margin:0;background-color:#061a35;background-image:url("https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556699817/da09ebcb-665e-4068-bc5e-cc8d1a6c8313.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:400 1.0625rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;background:rgba(6,26,53,.42);pointer-events:none;z-index:0}
 body>*{position:relative;z-index:1}
 h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.02em}
@@ -22,15 +22,23 @@ a{color:inherit}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 /* En-tête : logo, menu, icônes */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:21}
-.top .w{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;height:124px}
-.logo img{display:block;height:112px;width:auto}
-.menu{justify-self:center}.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;align-items:center}
-.menu a{display:block;padding:10px 14px;text-decoration:none;font-weight:600;color:var(--ink);border-radius:6px}
-.menu a:hover,.menu a.on{color:var(--pri)}
-.menu li{position:relative}.menu .sub{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(12,42,107,.12);padding:6px;flex-direction:column;gap:0}
+.top .w{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:124px;padding-top:8px;padding-bottom:8px}
+.logo img{display:block;height:96px;width:auto}
+.menu{justify-self:center;width:100%;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu ul{position:relative;list-style:none;margin:0;padding:0;display:flex;gap:6px;align-items:stretch;justify-content:center;flex-wrap:nowrap}
+.menu li{position:relative;z-index:1}
+.menu .nav-pill{position:absolute;top:0;left:0;width:0;height:0;border-radius:11px;background:var(--pri);box-shadow:0 6px 16px rgba(8,43,92,.22);pointer-events:none;z-index:0;opacity:1;transform:translate3d(0,0,0);transition:none}
+.menu .nav-pill.animate{transition:transform .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1)}
+.menu a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-width:86px;padding:7px 8px;text-decoration:none;font-size:.76rem;font-weight:700;color:var(--ink);background:#f3f7fc;border:1px solid #d5dfeb;border-radius:11px;text-align:center;line-height:1.1;white-space:nowrap;transition:transform .25s ease,color .3s ease,border-color .3s ease,background-color .3s ease}
+.menu a svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.menu a:hover{border-color:var(--pri);transform:translateY(-2px)}
+.menu a.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.menu.pill-ready a.on{background:transparent}
 .menu li:hover>.sub,.menu li:focus-within>.sub{display:flex}
-.icons{display:flex;gap:10px}.icons a{width:42px;height:42px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center}
-.icons a:hover{background:var(--prih)}.icons svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu .sub{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(12,42,107,.12);padding:6px;flex-direction:column;gap:0}
+.icons{display:flex;gap:8px;flex-wrap:nowrap;flex-shrink:0}.icons a{width:38px;height:38px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icons a:hover{background:var(--prih)}.icons svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #mn,.burger{display:none}
 .sub-head{padding:26px 0;text-align:center;color:#6ec1ff}
 .sub-head .brand-big{display:block;margin:0 0 8px;color:#6ec1ff;font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;text-shadow:0 3px 14px rgba(0,0,0,.65)}
@@ -54,10 +62,12 @@ h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:14px}
 .row.rev .pic{order:2}
 .row p{color:var(--mute);margin:0 0 22px}.row p u{color:var(--ink);text-decoration-color:var(--pri);text-decoration-thickness:2px}
 .desc-big{font-size:1.18rem;line-height:1.72;color:#f4f7fb!important;margin:0!important;text-shadow:0 1px 4px rgba(0,0,0,.45)}
-.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px}
+.subs{display:grid;grid-template-columns:repeat(1,1fr);gap:32px;margin-top:52px;max-width:520px}
 .subs .it{display:grid;gap:16px}.subs h3{font-size:1.3rem;margin-bottom:6px}.subs p{margin:0;color:var(--mute)}
 .pic{aspect-ratio:4/3;border-radius:12px;background:rgba(255,255,255,.6);border:2px dashed #082b5c;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.92rem;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.zone-pic{aspect-ratio:auto;border:0;background:transparent;overflow:visible}
+.zone-pic img{width:100%;height:auto;object-fit:contain;border-radius:12px}
 .ctr{text-align:center}.ctr .lead{margin:0 auto 34px;max-width:64ch}
 .lead{color:var(--mute);max-width:64ch;margin:0 0 30px}
 .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
@@ -67,28 +77,30 @@ h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:14px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;justify-content:center}
 .filters button{font:600 .95rem Inter,system-ui,sans-serif;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.gal figure{margin:0}.gal figure[hidden]{display:none}.gal .pic{border-radius:10px}
-.gal figcaption{margin-top:8px;font-weight:600}.gal figcaption small{display:block;font-weight:400;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.gal figure{margin:0;cursor:pointer}
+.gal .pic{aspect-ratio:4/3;border-radius:10px;background:#0b2344}
+.gal .pic img{object-fit:cover;object-position:center}
+.lightbox{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,15,31,.88);backdrop-filter:blur(4px)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(100%,1020px);max-height:85vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.55);object-fit:contain;background:#061a35}
+.lightbox button{position:fixed;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--pri);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .zone{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
 .zone li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-weight:500;font-size:.97rem}
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
 .contact ul.info{list-style:none;padding:0;margin:20px 0 0;color:var(--mute)}.contact .info li{margin-bottom:8px}.contact .info b{color:var(--ink)}
 .contact .info .mail-blanc{color:#fff}
-.step-box{margin-top:18px;padding:16px 18px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(6,26,53,.45)}
+.step-box{position:relative;margin-top:18px;padding:16px 18px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(6,26,53,.45)}
 .step-box h3{font-size:1.05rem;color:#6ec1ff;margin:0 0 4px}
-.dropzone{margin-top:6px;padding:18px;border:2px dashed #6ec1ff;border-radius:10px;background:rgba(6,26,53,.48);text-align:center;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
-.dropzone:hover,.dropzone.drag{background:rgba(8,43,92,.75);border-color:#fff}
-.dropzone small{display:block;color:#d6e2f7;margin-top:4px;font-size:.86rem}
-.previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
-.prev-item{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.35);aspect-ratio:1;background:#061a35}
-.prev-item img{width:100%;height:100%;object-fit:cover;display:block}
-.prev-del{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-weight:700;cursor:pointer;line-height:1}
+.photo-inline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.photo-inline h3{margin:0;white-space:nowrap;flex-shrink:0}
+.photo-note{margin:0;color:#fff;font-weight:500;font-size:clamp(.84rem,1.1vw,.98rem)}
+.photo-note a{color:#6ec1ff;font-weight:700;text-decoration:underline;white-space:nowrap}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 5px}
-select,input[type=number],input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
-.cb{display:flex;gap:10px;align-items:center;font-weight:400;margin-top:14px}.cb input{width:20px;height:20px;accent-color:var(--pri)}
-.ok{display:none;margin-top:14px;padding:14px;border-left:4px solid var(--pri);background:#fff}
+select,input[type=number],input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.cb{display:flex;gap:10px;align-items:center;font-weight:400;margin-top:14px}.cb input{width:20px;height:20px;accent-color:var(--pri);flex-shrink:0}
+.ok{display:none;margin-top:14px;padding:14px;border-left:4px solid var(--pri);background:#fff;color:#000}
 .band{background:var(--pri);color:#fff;padding:48px 0}.band .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}.band h2{margin:0;font-size:1.5rem}
 footer{background:var(--hero);color:#d6e2f7;padding:40px 0 30px;font-size:.95rem}
 footer .g{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center}
@@ -96,25 +108,45 @@ footer img{height:96px;width:auto;display:block;background:#fff;border-radius:10
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 footer .legal{margin:22px 0 0;font-size:.9rem;opacity:.85}
 footer .bot{margin-top:14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media (max-width:980px){
-.top .w{height:104px;grid-template-columns:auto 1fr auto auto}.logo img{height:88px}
-.burger{display:flex;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;align-items:center;justify-content:center;cursor:pointer;order:4}
+@media (max-width:1120px){
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
+body{background-attachment:scroll}
+.top .w{min-height:104px;grid-template-columns:auto 1fr auto auto}.logo img{height:80px}
+.burger{display:flex;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;align-items:center;justify-content:center;cursor:pointer;order:4;background:#fff}
 .burger svg{width:24px;height:24px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
 .icons{order:3;justify-self:end}
-.menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;justify-self:stretch}
-#mn:checked~.menu{display:block}.menu ul{flex-direction:column;align-items:stretch;padding:8px 20px 16px}
+.menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;justify-self:stretch;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#mn:checked~.menu{display:block}.menu ul{flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;padding:12px 16px 16px;min-width:max-content}
+.menu a{min-width:96px}
 .menu .sub{display:flex;position:static;border:0;box-shadow:none;padding:0 0 0 16px}
-.row,.subs,.contact,footer .g{grid-template-columns:1fr}.row.rev .pic{order:0}.row{gap:24px}.subs{gap:34px}
+.row,.subs,.contact,footer .g{grid-template-columns:1fr}.row.rev .pic{order:0}.row{gap:24px}.subs{gap:34px;max-width:none}
 .logos{grid-template-columns:repeat(3,1fr)}.gal{grid-template-columns:1fr 1fr}section{padding:54px 0}.hero{min-height:calc(100vh - 104px);padding:56px 0}}
-@media (max-width:520px){.gal,.f{grid-template-columns:1fr}.icons a:nth-child(3){display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:640px){
+.w{padding:0 16px}
+.top .w{gap:8px;min-height:88px}
+.logo img{height:64px}
+.icons{gap:6px}
+.icons a{width:34px;height:34px}
+.icons svg{width:17px;height:17px}
+.burger{width:40px;height:40px}
+.sub-head{padding:20px 0}
+.btn{width:100%}
+.band .btn{width:auto}
+footer .g{gap:20px;justify-items:start}
+footer nav{gap:8px 14px}
+footer .bot{flex-direction:column}
+}
+@media (max-width:520px){.gal,.f{grid-template-columns:1fr}.gal{gap:14px}.icons a:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu .nav-pill.animate{transition:none}}
 
 /* ===== Nouvelle direction visuelle inspirée du site de référence : sobre, professionnelle et lisible ===== */
 :root{--bg:#fff;--alt:transparent;--ink:#10233f;--mute:#52647a;--line:#d8e0ea;--pri:#082b5c;--prih:#061f43;--hero:#061f43}
 body{background-color:#061a35;background-blend-mode:normal;color:var(--ink)}
 .top{background:rgba(255,255,255,.97);box-shadow:0 3px 18px rgba(6,31,67,.08);border-bottom:1px solid #e4eaf1}
 .menu a{font-weight:700;letter-spacing:.01em}
-.menu a:hover,.menu a.on{background:#edf3fa;color:var(--pri)}
+.menu a:hover{background:#edf3fa;color:var(--pri)}
+.menu a.on{background:var(--pri);color:#fff}
+.menu.pill-ready a.on{background:transparent}
 .icons a{box-shadow:0 5px 14px rgba(8,43,92,.18)}
 .hero{position:relative;isolation:isolate;background:rgba(6,26,53,.28);color:#fff;padding:104px 0 96px}
 .hero:before{content:none}
@@ -136,12 +168,13 @@ section h2:after{content:"";display:block;width:58px;height:4px;background:#5aa3
 .pic{background:rgba(232,238,245,.9);border:1px solid #d5dfeb;border-radius:8px;color:#52647a}
 .pic img{transition:transform .35s}
 .pic:hover img{transform:scale(1.035)}
+.zone-pic{background:transparent;border:0}
+.zone-pic img:hover{transform:none}
 .logos div{border-color:#e0e7ef;box-shadow:0 5px 18px rgba(13,42,76,.04)}
 .filters button{border-color:#d5dfeb;color:#17385f}
 .filters button[aria-pressed=true]{background:#082b5c;border-color:#082b5c}
 .gal figure{background:rgba(255,255,255,.92);border:1px solid #e1e8f0;border-radius:10px;padding:10px;box-shadow:0 7px 22px rgba(13,42,76,.12)}
 .gal .pic{border:0;border-radius:7px}
-.gal figcaption{color:#16365e;padding:3px 4px 5px}
 .zone li{background:rgba(255,255,255,.92);border-color:#d5dfeb;color:#17385f}
 .contact{align-items:start}
 .contact .info{background:rgba(6,26,53,.55);color:#fff;border-left:4px solid #5aa3e3;border-radius:0 9px 9px 0;padding:20px 22px!important}
@@ -153,7 +186,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(44,120,185,.22);b
 footer{background:rgba(6,26,53,.88);color:#e3ebf5}
 footer .bot{border-color:rgba(255,255,255,.18)}
 @media(max-width:980px){.hero{padding:70px 0}.subs{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.hero{padding:54px 0}.subs{grid-template-columns:1fr}section{padding:58px 0}}
+@media(max-width:520px){.gal,.f{grid-template-columns:1fr}.icons a:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
 </head><body>
@@ -161,13 +195,14 @@ footer .bot{border-color:rgba(255,255,255,.18)}
 <a class="logo" href="#accueil"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1024%2Cheight=1024/image/556697885/48035976-b8fe-4568-84a6-8551ef55ee89.png" alt="FABIGO Déménagement &amp; Transport"></a>
 <input type="checkbox" id="mn" aria-label="Ouvrir le menu">
 <nav class="menu" aria-label="Navigation principale"><ul>
-<li><a href="#accueil" class="on">Accueil</a></li>
-<li><a href="#demenagement">Déménagements</a></li>
-<li><a href="#livraisons">Livraisons / Transports</a></li>
-<li><a href="#galerie">Galerie</a></li>
-<li><a href="#zone">Zone d’intervention</a></li>
-<li><a href="#contact">Contact</a></li></ul></nav>
-<div class="icons"><a href="https://www.facebook.com/share/1ccaoko5ay/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="tel:0646880241" aria-label="Appeler"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="#zone" aria-label="Zone d’intervention"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></a></div>
+<li class="nav-pill" aria-hidden="true"></li>
+<li><a href="#accueil" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Accueil</span></a></li>
+<li><a href="#demenagement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5z"/><circle cx="7" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg><span>Déménagements</span></a></li>
+<li><a href="#livraisons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Livraisons / Transports</span></a></li>
+<li><a href="#galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg><span>Galerie</span></a></li>
+<li><a href="#zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Zone d’intervention</span></a></li>
+<li><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact / Devis</span></a></li></ul></nav>
+<div class="icons"><a href="https://www.facebook.com/share/1ccaoko5ay/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="tel:0646880241" aria-label="Appeler"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="#zone" aria-label="Zone d’intervention"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></a><a href="#" data-google-review aria-label="Laisser un avis Google" title="Ajouter un avis Google (lien à renseigner)"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></a></div>
 <label class="burger" for="mn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
 </div></header>
 
@@ -179,33 +214,44 @@ footer .bot{border-color:rgba(255,255,255,.18)}
 <section id="demenagement"><div class="w">
 <div class="row"><div><h2>Déménagements</h2><p class="desc-big" style="margin-top:20px!important">Fabigo vous propose un camion de 13m3 entièrement équipé (rampe, chariot, diable, sangles, couvertures) idéal pour vos déménagements et livraisons de mobilier, literie, électroménager, colis...<br>Départs du 83, 13 et 06 vers toute la France.</p></div></div>
 <div class="subs">
-<div class="it"><div class="pic " role="img" aria-label="Photo : Chargement et livraison"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Chargement et livraison"> -->Photo à ajouter</div><div><h3>Chargement et livraison</h3></div></div>
-<div class="it"><div class="pic " role="img" aria-label="Photo : Camion de 13 m³"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Camion de 13 m³"> -->Photo à ajouter</div><div><h3>Camion de 13 m³</h3></div></div>
-<div class="it"><div class="pic " role="img" aria-label="Photo : Camion benne 3,5 t"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Camion benne 3,5 t"> -->Photo à ajouter</div><div><h3>Camion benne 3,5 t</h3></div></div>
+<div class="it"><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556703058/375d4575-a8d2-4a0c-96c6-66fcbdbd1e2a.jpg" alt="Camion de 13 m³"></div><div><h3>Camion de 13 m³</h3></div></div>
 </div></div></section>
 
 <section class="alt" id="livraisons"><div class="w">
-<div class="row"><div><h2>Livraisons / Transports</h2><p class="desc-big" style="margin-top:20px!important">Fabigo vous propose également le camion benne pour vos ramassages de déchets verts, gravats, encombrants, débarras (maison / appartement / garage / cave) et livraisons de matériaux en tout genre pour particuliers et professionnels.</p></div><div class="pic " role="img" aria-label="Photo : Livraisons / Transports"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Livraisons / Transports"> -->Photo à ajouter</div></div>
-<div class="subs">
-<div class="it"><div class="pic " role="img" aria-label="Photo : Mobilier et literie"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Mobilier et literie"> -->Photo à ajouter</div><div><h3>Mobilier &amp; literie</h3></div></div>
-<div class="it"><div class="pic " role="img" aria-label="Photo : Électroménager"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Électroménager"> -->Photo à ajouter</div><div><h3>Électroménager</h3></div></div>
-<div class="it"><div class="pic " role="img" aria-label="Photo : Colis et matériaux"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Colis et matériaux"> -->Photo à ajouter</div><div><h3>Colis &amp; matériaux</h3></div></div>
-</div></div></section>
-
-<section class="ctr" id="facebook"><div class="w"><h2>Suivez nos déménagements en direct sur Facebook</h2><p class="lead"><a href="https://www.facebook.com/share/1ccaoko5ay/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#fff;text-decoration:underline">FABIGO sur Facebook</a></p>
-<div class="insta"><div class="pic " role="img" aria-label="Photo : Publication Facebook"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Publication Facebook"> -->Photo à ajouter</div><div class="pic " role="img" aria-label="Photo : Publication Facebook"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Publication Facebook"> -->Photo à ajouter</div><div class="pic " role="img" aria-label="Photo : Publication Facebook"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Publication Facebook"> -->Photo à ajouter</div><div class="pic " role="img" aria-label="Photo : Publication Facebook"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Publication Facebook"> -->Photo à ajouter</div><div class="pic " role="img" aria-label="Photo : Publication Facebook"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Publication Facebook"> -->Photo à ajouter</div><div class="pic " role="img" aria-label="Photo : Publication Facebook"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Publication Facebook"> -->Photo à ajouter</div></div><a class="btn" href="https://www.facebook.com/share/1ccaoko5ay/" target="_blank" rel="noopener noreferrer">Suivre la page</a></div></section>
+<div class="row"><div><h2>Livraisons / Transports</h2><p class="desc-big" style="margin-top:20px!important">Fabigo vous propose également le camion benne pour vos ramassages de déchets verts, gravats, encombrants, débarras (maison / appartement / garage / cave) et livraisons de matériaux en tout genre pour particuliers et professionnels.</p></div><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1200%2Cheight=1600/image/556703063/520b5060-bd84-4136-9ae0-ed3918d927b3.jpg" alt="Livraisons / Transports"></div></div>
+</div></section>
 
 <section class="alt" id="galerie"><div class="w"><div class="ctr"><h2>Galerie</h2></div>
-<div class="filters" role="group" aria-label="Filtrer par catégorie"><button type="button" data-f="all" aria-pressed="true">Tout</button><button type="button" data-f="d" aria-pressed="false">Déménagements</button><button type="button" data-f="c" aria-pressed="false">Nos camions</button></div>
-<div class="gal"><figure data-k="d"><div class="pic " role="img" aria-label="Photo : Appartement, 3 pièces"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Appartement, 3 pièces"> -->Photo à ajouter</div><figcaption>Appartement, 3 pièces<small>Déménagement</small></figcaption></figure><figure data-k="d"><div class="pic " role="img" aria-label="Photo : Maison, portage en étage"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Maison, portage en étage"> -->Photo à ajouter</div><figcaption>Maison, portage en étage<small>Déménagement</small></figcaption></figure><figure data-k="d"><div class="pic " role="img" aria-label="Photo : Chargement du camion"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Chargement du camion"> -->Photo à ajouter</div><figcaption>Chargement du camion<small>Déménagement</small></figcaption></figure><figure data-k="c"><div class="pic " role="img" aria-label="Photo : Camion de 13 m³"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Camion de 13 m³"> -->Photo à ajouter</div><figcaption>Camion de 13 m³<small>Nos camions</small></figcaption></figure><figure data-k="c"><div class="pic " role="img" aria-label="Photo : Camion benne 3,5 t"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Camion benne 3,5 t"> -->Photo à ajouter</div><figcaption>Camion benne 3,5 t<small>Nos camions</small></figcaption></figure><figure data-k="d"><div class="pic " role="img" aria-label="Photo : Livraison à l’étage"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Livraison à l’étage"> -->Photo à ajouter</div><figcaption>Livraison à l’étage<small>Déménagement</small></figcaption></figure></div></div></section>
+<div class="gal">
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=720/image/556704033/5db6297f-9b34-4272-84b7-0a478344304d.jpg" alt="Photo galerie FABIGO 1" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556704031/99d82dc7-9279-44e9-b8ee-d96cc15ca3c9.jpg" alt="Photo galerie FABIGO 2" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1408/image/556704029/92b25ee9-bee3-4742-9690-119bf1ac3d3f.jpg" alt="Photo galerie FABIGO 3" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1440/image/556704026/e087ac5c-88bb-4953-b34e-e2416ed6ed82.jpg" alt="Photo galerie FABIGO 4" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556704023/e3950dcd-68d6-41cb-94ee-618c7564737e.jpg" alt="Photo galerie FABIGO 5" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1200%2Cheight=1600/image/556704021/34ef87dc-3199-4bb9-b335-ee638d0f10af.jpg" alt="Photo galerie FABIGO 6" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556704019/0566f89a-8a0f-4ed6-8420-6f14ada2e952.jpg" alt="Photo galerie FABIGO 7" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556704015/061c6ad6-826a-4ab6-a025-8d4b094fc7d7.jpg" alt="Photo galerie FABIGO 8" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556704002/6576deec-14e2-4c75-9d82-25f54439469c.jpg" alt="Photo galerie FABIGO 9" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556704001/51a63583-d14f-425a-abe7-a9b28fd8d41a.jpg" alt="Photo galerie FABIGO 10" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1920/image/556704080/9349393e-9aab-4dcd-a122-6eb814cc21b2.jpg" alt="Photo galerie FABIGO 11" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1200%2Cheight=1600/image/556704078/94cb9af8-c478-475e-898e-855f3a991497.jpg" alt="Photo galerie FABIGO 12" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1200%2Cheight=1600/image/556704077/31c49dca-7cf1-4e15-8c18-728ad8c42b6a.jpg" alt="Photo galerie FABIGO 13" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1080/image/556704000/8c4d822b-b5c3-49af-9952-5fb7a673f1d9.jpg" alt="Photo galerie FABIGO 14" loading="lazy"></div></figure>
+<figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1200%2Cheight=1600/image/556704067/103031af-37d6-477a-8b50-70f7a8ec9008.jpg" alt="Photo galerie FABIGO 15" loading="lazy"></div></figure>
+</div></div></section>
 
-<section id="zone"><div class="w"><div class="row"><div class="pic " role="img" aria-label="Photo : Carte de la zone d’intervention"><!-- Remplacez ce bloc par : <img src="photos/xxx.jpg" alt="Carte de la zone d’intervention"> -->Photo à ajouter</div><div><h2>Zone d’intervention</h2>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
+<button type="button" id="lightbox-close" aria-label="Fermer l’aperçu">&times;</button>
+<img id="lightbox-img" src="" alt="">
+</div>
+
+<section id="zone"><div class="w"><div class="row"><div class="pic zone-pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1440/image/556702659/74e8d115-a1cd-4658-aab1-598e66e669ee.jpg" alt="Carte de la zone d’intervention FABIGO (83, 13, 06)"></div><div><h2>Zone d’intervention</h2>
 <ul class="zone"><li>Var (83)</li><li>Bouches-du-Rhône (13)</li><li>Alpes-Maritimes (06)</li></ul></div></div></div></section>
 
 <section class="alt" id="contact"><div class="w contact">
-<div><h2>Confiez-nous votre déménagement</h2>
+<div><h2>Confiez-nous votre déménagement et / ou livraison</h2>
 <p class="lead" style="margin-bottom:0">Appelez le <a href="tel:0646880241"><b>06 46 88 02 41</b></a> ou écrivez-nous pour obtenir un <b>devis gratuit et détaillé</b>.</p>
-<ul class="info"><li><b>E-mail :</b> <span class="mail-blanc">fabigo8313@gmail.com</span></li><li><b>Disponible 7 jrs / 7</b></li></ul>
+<ul class="info"><li><b>E-mail :</b> <span class="mail-blanc">fabigo8313@gmail.com</span></li><li><b>Disponible 7 j / 7</b></li></ul>
 </div>
 <div>
 <div class="f"><div><label for="nom">Nom</label><input id="nom" type="text" autocomplete="family-name"></div><div><label for="prenom">Prénom</label><input id="prenom" type="text" autocomplete="given-name"></div></div>
@@ -225,15 +271,9 @@ footer .bot{border-color:rgba(255,255,255,.18)}
 <label class="cb"><input id="lift-arr" type="checkbox"> Ascenseur disponible</label>
 </div>
 
-<div class="step-box">
-<h3>Photos des lieux / accès</h3>
-<label for="photos">Ajouter plusieurs images (escaliers, accès camion, pièces, meubles…)</label>
-<input id="photos" type="file" accept="image/*" multiple style="display:none">
-<div class="dropzone" id="dropzone" role="button" tabindex="0" aria-describedby="photos-hint">
-<strong>Cliquez ici ou glissez vos photos</strong>
-<small id="photos-hint">Plusieurs images autorisées (JPG, PNG, WEBP — max. 10 photos, 5 Mo max par photo)</small>
-</div>
-<div class="previews" id="previews" aria-live="polite"></div>
+<div class="step-box photo-inline">
+<h3>Photos des lieux / accès :</h3>
+<p class="photo-note">Possibilité d'envoyer des photos via WhattsApp ou SMS au <a href="tel:0646880241">06 46 88 02 41</a>.</p>
 </div>
 
 <label for="msg">Détails (volume, date souhaitée, objets fragiles)</label><textarea id="msg" rows="5"></textarea>
@@ -241,49 +281,67 @@ footer .bot{border-color:rgba(255,255,255,.18)}
 <p style="margin-top:18px"><button class="btn" id="send" type="button">Demander mon devis gratuit</button></p><div class="ok" id="ok" role="status"></div>
 </div></div></section>
 
-<div class="band"><div class="w"><h2>Vous avez fait appel à nous ? Laissez-nous un avis Google, merci !</h2><a class="btn wh" href="#">Laisser un avis</a></div></div>
+<div class="band"><div class="w"><h2>Vous avez fait appel à nous ? Laissez-nous un avis Google, merci !</h2><a class="btn wh" href="#" data-google-review>Laisser un avis</a></div></div>
 
 <footer><div class="w"><div class="g"><a href="#accueil"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1024%2Cheight=1024/image/556697885/48035976-b8fe-4568-84a6-8551ef55ee89.png" alt="FABIGO"></a>
-<nav aria-label="Pied de page"><a href="#accueil">Accueil</a><a href="#demenagement">Déménagements</a><a href="#livraisons">Livraisons / Transports</a><a href="#galerie">Galerie</a><a href="#zone">Zone d’intervention</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Pied de page"><a href="#accueil">Accueil</a><a href="#demenagement">Déménagements</a><a href="#livraisons">Livraisons / Transports</a><a href="#galerie">Galerie</a><a href="#zone">Zone d’intervention</a><a href="#contact">Contact / Devis</a></nav>
 </div>
 <p class="legal">SIREN 994 614 303 · SIRET 994 614 303 00018 · TVA intracommunautaire FR22994614303</p>
 <div class="bot"><span>© 2026 FABIGO Déménagement &amp; Transport</span><span>Mentions légales &amp; RGPD</span></div></div></footer>
 
 <script>
 (function(){var $=function(i){return document.getElementById(i)};
-var b=document.querySelectorAll('.filters button'),g=document.querySelectorAll('.gal figure');
-b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
-g.forEach(function(h){h.hidden=!(x.dataset.f==='all'||h.dataset.k===x.dataset.f)})})});
-document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){$('mn').checked=false})});
+var menu=document.querySelector('.menu'),navLinks=Array.from(menu.querySelectorAll('a')),pill=menu.querySelector('.nav-pill');
+var pillReady=false;
+function placePill(target,withAnimation){if(!target||!pill)return;
+var ul=menu.querySelector('ul'),ulRect=ul.getBoundingClientRect(),r=target.getBoundingClientRect();
+var x=r.left-ulRect.left,y=r.top-ulRect.top;
+if(r.width<=0||r.height<=0)return;
+pill.classList.toggle('animate',Boolean(withAnimation&&pillReady));
+pill.style.width=r.width+'px';
+pill.style.height=r.height+'px';
+pill.style.transform='translate3d('+x+'px,'+y+'px,0)';
+menu.classList.add('pill-ready');
+pillReady=true}
+function setActive(link,withAnimation){if(!link)return;
+var changed=!link.classList.contains('on');
+navLinks.forEach(function(a){a.classList.toggle('on',a===link)});
+placePill(link,Boolean(withAnimation&&changed))}
+var currentActive=navLinks.find(function(a){return a.classList.contains('on')})||navLinks[0];
+function initPill(){placePill(currentActive,false)}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(initPill)}
+window.addEventListener('load',initPill);
+requestAnimationFrame(function(){initPill();requestAnimationFrame(initPill)});
+window.addEventListener('resize',function(){var active=navLinks.find(function(a){return a.classList.contains('on')})||navLinks[0];placePill(active,false)});
+var manualLockUntil=0;
+navLinks.forEach(function(a){a.addEventListener('click',function(){$('mn').checked=false;manualLockUntil=Date.now()+850;setActive(a,true)})});
+var sectionIds=['accueil','demenagement','livraisons','galerie','zone','contact'];
+var sections=sectionIds.map(function(id){return $(id)}).filter(Boolean);
+var ticking=false;
+function syncByScroll(){ticking=false;
+if(Date.now()<manualLockUntil)return;
+var headerOffset=(window.innerWidth<=1120?104:124)+48;
+var best=sections[0];
+if((window.scrollY||window.pageYOffset||0)<80){best=sections[0]}
+else{sections.forEach(function(sec){if(sec.getBoundingClientRect().top<=headerOffset)best=sec})}
+if(best){var match=navLinks.find(function(a){return a.getAttribute('href')==='#'+best.id});
+if(match&&!match.classList.contains('on'))setActive(match,true)}}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(syncByScroll)}},{passive:true});
 
-/* Gestion multi-photos */
-var selectedFiles=[],MAX_FILES=10,MAX_SIZE=5*1024*1024;
-var dz=$('dropzone'),inp=$('photos'),prev=$('previews');
-function renderPreviews(){
-prev.innerHTML='';
-selectedFiles.forEach(function(file,idx){
-var item=document.createElement('div');item.className='prev-item';
-var img=document.createElement('img');
-var url=URL.createObjectURL(file);
-img.src=url;img.alt=file.name;
-img.onload=function(){URL.revokeObjectURL(url)};
-var del=document.createElement('button');del.type='button';del.className='prev-del';del.textContent='×';del.setAttribute('aria-label','Supprimer '+file.name);
-del.addEventListener('click',function(ev){ev.stopPropagation();selectedFiles.splice(idx,1);renderPreviews()});
-item.appendChild(img);item.appendChild(del);prev.appendChild(item)})}
-function addFiles(fileList){
-var o=$('ok');
-Array.from(fileList).forEach(function(f){
-if(!f.type||!f.type.startsWith('image/'))return;
-if(f.size>MAX_SIZE){o.style.display='block';o.textContent='Image ignorée ('+f.name+') : dépasse 5 Mo.';return}
-if(selectedFiles.length>=MAX_FILES){o.style.display='block';o.textContent='Maximum '+MAX_FILES+' photos atteint.';return}
-selectedFiles.push(f)});
-renderPreviews()}
-dz.addEventListener('click',function(){inp.click()});
-dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
-inp.addEventListener('change',function(){addFiles(inp.files);inp.value=''});
-['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('drag')})});
-['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('drag')})});
-dz.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)addFiles(e.dataTransfer.files)});
+/* Aperçu plein écran au clic sur une photo de la galerie */
+var lb=$('lightbox'),lbImg=$('lightbox-img'),lbClose=$('lightbox-close');
+document.querySelectorAll('.gal figure img').forEach(function(img){
+img.addEventListener('click',function(){lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open')})});
+function closeLb(){lb.classList.remove('open');lbImg.src=''}
+lbClose.addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+
+/* Lien avis Google à remplacer dès que vous l'avez */
+var GOOGLE_REVIEW_URL='#';
+document.querySelectorAll('[data-google-review]').forEach(function(el){
+if(GOOGLE_REVIEW_URL&&GOOGLE_REVIEW_URL!=='#'){el.href=GOOGLE_REVIEW_URL;el.target='_blank';el.rel='noopener noreferrer'}
+else{el.addEventListener('click',function(e){e.preventDefault();alert('Le lien vers les avis Google n’est pas encore renseigné.')})}});
 
 /* Clé Web3Forms : les demandes arrivent sur fabigo8313@gmail.com */
 var KEY='117b96ec-d247-4161-a1c6-b94fc89cafce';
@@ -291,10 +349,7 @@ $('send').addEventListener('click',function(){var o=$('ok'),btn=$('send');o.styl
 var nom=$('nom').value.trim(),prenom=$('prenom').value.trim(),tel=$('tel').value.trim(),mail=$('mail').value.trim();
 if(!nom||(!tel&&!mail)){o.textContent='Indiquez votre nom et un téléphone ou un e-mail pour être rappelé.';return}
 var fullName=(prenom?prenom+' ':'')+nom;
-var photoSummary=selectedFiles.length
-?selectedFiles.map(function(f){return f.name+' ('+Math.max(1,Math.round(f.size/1024))+' Ko)'}).join(', ')
-:'Aucune photo jointe';
-var data={access_key:KEY,subject:'Nouvelle demande de devis : '+fullName,from_name:'Site FABIGO',name:fullName,'Nom':nom,'Prénom':prenom||'Non renseigné','Téléphone':tel||'Non renseigné','Adresse de départ':$('dep').value||'Non renseignée','Logement départ':$('log-dep').value,'Étages départ':($('etg-dep').value||'0')+($('lift-dep').checked?' (avec ascenseur)':' (sans ascenseur)'),'Adresse d’arrivée':$('arr').value||'Non renseignée','Logement arrivée':$('log-arr').value,'Étages arrivée':($('etg-arr').value||'0')+($('lift-arr').checked?' (avec ascenseur)':' (sans ascenseur)'),'Photos sélectionnées ('+selectedFiles.length+')':photoSummary,message:$('msg').value||'Aucun détail',botcheck:$('bot').checked};
+var data={access_key:KEY,subject:'Nouvelle demande de devis : '+fullName,from_name:'Site FABIGO',name:fullName,'Nom':nom,'Prénom':prenom||'Non renseigné','Téléphone':tel||'Non renseigné','Adresse de départ':$('dep').value||'Non renseignée','Logement départ':$('log-dep').value,'Étages départ':($('etg-dep').value||'0')+($('lift-dep').checked?' (avec ascenseur)':' (sans ascenseur)'),'Adresse d’arrivée':$('arr').value||'Non renseignée','Logement arrivée':$('log-arr').value,'Étages arrivée':($('etg-arr').value||'0')+($('lift-arr').checked?' (avec ascenseur)':' (sans ascenseur)'),message:$('msg').value||'Aucun détail',botcheck:$('bot').checked};
 if(mail)data.email=mail;
 btn.disabled=true;o.textContent='Envoi en cours…';
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
@@ -303,7 +358,6 @@ if(!j.success)throw new Error('refus');
 o.textContent='Merci '+fullName+', votre demande est bien envoyée. Notre déménageur vous recontacte sous 24 h ouvrées avec le prix.';
 ['nom','prenom','tel','mail','dep','arr','msg'].forEach(function(i){$(i).value=''});
 $('etg-dep').value='0';$('etg-arr').value='0';$('lift-dep').checked=false;$('lift-arr').checked=false;
-selectedFiles=[];renderPreviews();
 btn.disabled=false})
 .catch(function(){o.textContent='L’envoi a échoué. Appelez-nous au 06 46 88 02 41 ou écrivez à fabigo8313@gmail.com.';btn.disabled=false})})})();
 </script>
