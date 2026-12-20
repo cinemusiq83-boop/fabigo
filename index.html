@@ -311,6 +311,12 @@ label{color:#10233f}
 .lightbox .lb-next{left:auto;right:20px}
 .lb-count{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;font-weight:700;font-size:.9rem;background:rgba(4,15,31,.6);padding:4px 12px;border-radius:999px;pointer-events:none}
 @media (hover:none),(pointer:coarse){.lightbox .lb-nav{display:none}}
+
+/* Version app mobile : Zone d’intervention = titre, départements, puis la photo */
+@media (max-width:1120px),(orientation:landscape) and (max-height:560px){
+#zone .row{align-items:center}
+#zone .row .zone-pic{order:2}
+}
 </style>
 </head><body>
 <header class="top"><div class="w">
