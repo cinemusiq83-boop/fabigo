@@ -376,6 +376,7 @@ label{color:#10233f}
 .hero .app-slogan{font-size:clamp(1rem,6vh,1.5rem)}
 .app-arc{height:10px}
 }
+
 </style>
 </head><body>
 <header class="top"><div class="w">
@@ -570,6 +571,18 @@ var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
 if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){if(dx<0)nextPhoto();else prevPhoto()}},{passive:true});
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
 if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')nextPhoto();else if(e.key==='ArrowLeft')prevPhoto()});
+
+/* Musique de fond : 2 titres en boucle, volume très bas, avec le son (jamais en muet) */
+var MUSIC=['https://files.catbox.moe/9zd278.mp3','https://files.catbox.moe/2zkvo0.mp3'],mi=0,started=false;
+var bgm=new Audio();bgm.preload='auto';bgm.muted=false;bgm.volume=0.1;bgm.src=MUSIC[0];
+bgm.addEventListener('ended',function(){mi=(mi+1)%MUSIC.length;bgm.src=MUSIC[mi];bgm.muted=false;bgm.play().catch(function(){})});
+var firstEvents=['pointerup','touchend','click','keydown'];
+function unbindFirst(){firstEvents.forEach(function(ev){document.removeEventListener(ev,startMusic,true)})}
+function startMusic(){if(started)return;var pr=bgm.play();
+if(pr&&pr.then){pr.then(function(){started=true;unbindFirst()}).catch(function(){})}}
+firstEvents.forEach(function(ev){document.addEventListener(ev,startMusic,true)});
+startMusic();
+document.addEventListener('visibilitychange',function(){if(document.hidden){bgm.pause()}else if(started){bgm.play().catch(function(){})}});
 
 /* Lien avis Google à remplacer dès que vous l'avez */
 var GOOGLE_REVIEW_URL='#';
