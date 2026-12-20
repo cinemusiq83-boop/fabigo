@@ -303,6 +303,14 @@ label{color:#10233f}
 .btn.o{color:#082b5c!important;border-color:#082b5c;background:transparent}
 .gal figure{border-color:#b4cfeb}
 }
+
+/* Aperçu galerie : swipe, compteur, flèches (flèches seulement à la souris) */
+.lightbox{touch-action:none;overscroll-behavior:contain}
+.lightbox img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.lightbox .lb-nav{top:50%;right:auto;left:20px;transform:translateY(-50%);width:48px;height:48px;font-size:2rem;padding-bottom:4px}
+.lightbox .lb-next{left:auto;right:20px}
+.lb-count{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;font-weight:700;font-size:.9rem;background:rgba(4,15,31,.6);padding:4px 12px;border-radius:999px;pointer-events:none}
+@media (hover:none),(pointer:coarse){.lightbox .lb-nav{display:none}}
 </style>
 </head><body>
 <header class="top"><div class="w">
@@ -354,7 +362,10 @@ label{color:#10233f}
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
 <button type="button" id="lightbox-close" aria-label="Fermer l’aperçu">&times;</button>
+<button type="button" class="lb-nav lb-prev" id="lightbox-prev" aria-label="Photo précédente">&#8249;</button>
 <img id="lightbox-img" src="" alt="">
+<button type="button" class="lb-nav lb-next" id="lightbox-next" aria-label="Photo suivante">&#8250;</button>
+<div class="lb-count" id="lightbox-count"></div>
 </div>
 
 <section id="zone"><div class="w"><div class="row"><div class="pic zone-pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=1440/image/556702659/74e8d115-a1cd-4658-aab1-598e66e669ee.jpg" alt="Carte de la zone d’intervention FABIGO (83, 13, 06)"></div><div><h2>Zone d’intervention</h2>
@@ -429,6 +440,11 @@ requestAnimationFrame(function(){initPill();requestAnimationFrame(initPill)});
 window.addEventListener('resize',function(){var active=navLinks.find(function(a){return a.classList.contains('on')})||navLinks[0];placePill(active,false)});
 var manualLockUntil=0;
 navLinks.forEach(function(a){a.addEventListener('click',function(){$('mn').checked=false;manualLockUntil=Date.now()+850;setActive(a,true)})});
+/* Accueil : retour tout en haut de la page, slogan visible */
+document.querySelectorAll('a[href="#accueil"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+manualLockUntil=Date.now()+1500;
+window.scrollTo({top:0,behavior:'smooth'});
+var first=navLinks.find(function(l){return l.getAttribute('href')==='#accueil'});if(first)setActive(first,true)})});
 var sectionIds=['accueil','demenagement','livraisons','galerie','zone','contact'];
 var sections=sectionIds.map(function(id){return $(id)}).filter(Boolean);
 var ticking=false;
@@ -442,14 +458,29 @@ if(best){var match=navLinks.find(function(a){return a.getAttribute('href')==='#'
 if(match&&!match.classList.contains('on'))setActive(match,true)}}
 window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(syncByScroll)}},{passive:true});
 
-/* Aperçu plein écran au clic sur une photo de la galerie */
-var lb=$('lightbox'),lbImg=$('lightbox-img'),lbClose=$('lightbox-close');
-document.querySelectorAll('.gal figure img').forEach(function(img){
-img.addEventListener('click',function(){lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open')})});
+/* Aperçu plein écran : swipe gauche / droite pour passer d’une photo à l’autre */
+var lb=$('lightbox'),lbImg=$('lightbox-img'),lbClose=$('lightbox-close'),lbCount=$('lightbox-count');
+var galImgs=Array.from(document.querySelectorAll('.gal figure img')),idx=0;
+function showPhoto(i,dir){var n=galImgs.length;idx=(i+n)%n;var im=galImgs[idx];
+lbImg.style.transition='none';lbImg.style.transform=dir?'translateX('+(dir*70)+'px)':'';lbImg.style.opacity=dir?'0':'1';
+lbImg.src=im.src;lbImg.alt=im.alt;lbCount.textContent=(idx+1)+' / '+n;
+requestAnimationFrame(function(){requestAnimationFrame(function(){lbImg.style.transition='transform .25s ease,opacity .25s ease';lbImg.style.transform='';lbImg.style.opacity='1'})});
+[1,-1].forEach(function(d){var pre=new Image();pre.src=galImgs[(idx+d+n)%n].src})}
+function nextPhoto(){showPhoto(idx+1,1)}
+function prevPhoto(){showPhoto(idx-1,-1)}
+galImgs.forEach(function(img,i){img.addEventListener('click',function(){lb.classList.add('open');showPhoto(i,0)})});
 function closeLb(){lb.classList.remove('open');lbImg.src=''}
 lbClose.addEventListener('click',closeLb);
+$('lightbox-next').addEventListener('click',nextPhoto);
+$('lightbox-prev').addEventListener('click',prevPhoto);
 lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+var tx=0,ty=0,tracking=false;
+lb.addEventListener('touchstart',function(e){if(e.touches.length!==1){tracking=false;return}tracking=true;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+lb.addEventListener('touchend',function(e){if(!tracking)return;tracking=false;
+var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){if(dx<0)nextPhoto();else prevPhoto()}},{passive:true});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')nextPhoto();else if(e.key==='ArrowLeft')prevPhoto()});
 
 /* Lien avis Google à remplacer dès que vous l'avez */
 var GOOGLE_REVIEW_URL='#';
