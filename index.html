@@ -317,6 +317,65 @@ label{color:#10233f}
 #zone .row{align-items:center}
 #zone .row .zone-pic{order:2}
 }
+
+
+/* Accueil version app mobile : fond bleu + logo au centre + slogan */
+.app-hero{display:none}
+@media (max-width:1120px),(orientation:landscape) and (max-height:560px){
+.sub-head{display:none}
+.hero{height:auto!important;overflow:visible!important;min-height:0!important;padding:0!important;background:transparent}
+.hero .w{display:none}
+.app-hero{display:block;position:relative;overflow:hidden;width:calc(100% - 24px);margin:12px auto;border-radius:14px;box-shadow:0 8px 22px rgba(13,42,76,.18);background:radial-gradient(ellipse at 50% 38%,#fff 0%,#e8f2fd 42%,#bcd9f7 100%);min-height:300px}
+.app-hero-bgwrap,.app-hero-bg{position:absolute;inset:0;width:100%;height:100%}
+.app-hero-in{position:relative;z-index:1;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 16px;text-align:center}
+.app-logo{display:block;height:150px;width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(8,43,92,.18))}
+.app-arc{display:block;width:min(300px,60%);height:14px}
+.hero .app-slogan{margin:0!important;color:#0a2a66!important;font-weight:800;font-size:1.5rem;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+}
+/* Paysage : tout l'accueil tient à l'écran */
+@media (orientation:landscape) and (max-height:560px){
+.app-hero{height:calc(100vh - 84px);height:calc(100svh - 84px);min-height:0;margin:10px auto}
+.app-hero-in{height:100%;min-height:0;gap:6px;padding:8px 16px}
+.app-logo{height:calc((100svh - 84px)*.52)}
+.app-arc{height:12px}
+.hero .app-slogan{font-size:clamp(1.05rem,6.4vh,1.7rem)}
+}
+
+/* Portrait : slogan au-dessus des vagues, menu qui tient en largeur */
+@media (orientation:portrait) and (max-width:1120px){
+.app-hero{min-height:340px}
+.app-hero-in{padding-bottom:64px}
+}
+@media (max-width:480px){.menu a{font-size:.53rem;padding:5px 1px;letter-spacing:-.01em}}
+
+/* Accueil version app mobile : occupe tout l'écran à l'arrivée */
+@media (max-width:1120px),(orientation:landscape) and (max-height:560px){
+.app-hero{width:100%;margin:0;border-radius:0;box-shadow:none;min-height:0;height:calc(100vh - var(--hdr,124px));height:calc(100svh - var(--hdr,124px))}
+.app-hero-in{height:100%;min-height:0;padding:12px 16px 90px}
+.app-logo{height:clamp(150px,27svh,280px);max-width:85%}
+.hero .app-slogan{font-size:clamp(1.5rem,6.4vw,2.2rem)}
+.app-arc{width:min(340px,65%);height:16px}
+}
+@media (orientation:landscape) and (max-height:560px){
+.app-hero-in{padding:10px 16px 32px;gap:8px}
+.app-logo{height:calc((100svh - var(--hdr,60px))*.44);max-width:60%}
+.hero .app-slogan{font-size:clamp(1.05rem,6.4vh,1.7rem)}
+.app-arc{height:12px}
+}
+
+/* Accueil mobile : FABIGO en gros, puis la phrase, puis le logo */
+.app-brand{display:none}
+@media (max-width:1120px),(orientation:landscape) and (max-height:560px){
+.app-brand{display:block;color:#0a2a66;font-weight:800;letter-spacing:-.02em;line-height:1;font-size:clamp(3.2rem,18vw,5.2rem);text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.app-hero-in{gap:10px}
+}
+@media (orientation:landscape) and (max-height:560px){
+.app-brand{font-size:clamp(2rem,13vh,3.6rem)}
+.app-hero-in{gap:6px;padding:8px 16px 28px}
+.app-logo{height:calc((100svh - var(--hdr,60px))*.34)}
+.hero .app-slogan{font-size:clamp(1rem,6vh,1.5rem)}
+.app-arc{height:10px}
+}
 </style>
 </head><body>
 <header class="top"><div class="w">
@@ -336,7 +395,27 @@ label{color:#10233f}
 
 <div class="sub-head"><div class="w"><span class="brand-big">FABIGO</span><p>Intervient là où vous avez besoin !</p></div></div>
 
-<div class="hero" id="accueil"><div class="w"><div class="in">
+<div class="hero" id="accueil"><div class="app-hero"><div class="app-hero-bgwrap"><svg class="app-hero-bg" viewBox="0 0 1328 749" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="hgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d3a8e"/><stop offset="1" stop-color="#4a8fe0"/></linearGradient>
+<linearGradient id="hgB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b6fd0"/><stop offset="1" stop-color="#0b2a6a"/></linearGradient>
+<linearGradient id="hgC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfe4fb" stop-opacity="0"/><stop offset="1" stop-color="#8db8ee" stop-opacity=".55"/></linearGradient>
+</defs>
+
+<rect x="0" y="120" width="1328" height="260" fill="url(#hgC)" opacity=".35"/>
+<path d="M0 0H430Q190 70 0 190Z" fill="url(#hgA)"/>
+<path d="M0 0H250Q110 50 0 120Z" fill="#0a2f78"/>
+<path d="M0 205Q260 90 560 70Q250 120 0 250Z" fill="#fff" opacity=".55"/>
+<path d="M1328 0V120Q1180 90 1010 0Z" fill="#9cc6f2" opacity=".6"/>
+<path d="M0 540Q420 700 900 640Q1180 600 1328 470V749H0Z" fill="url(#hgB)" opacity=".92"/>
+<path d="M0 600Q380 735 880 690Q1150 660 1328 540V600Q1150 720 880 749H0Z" fill="#fff" opacity=".35"/>
+<path d="M0 665Q420 749 1000 700Q1220 680 1328 610V749H0Z" fill="#0a2766"/>
+<path d="M1328 440V540Q1120 640 880 665Q1160 640 1328 440Z" fill="#fff" opacity=".75"/>
+</svg></div>
+<div class="app-hero-in"><span class="app-brand">FABIGO</span>
+<svg class="app-arc" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 20Q200 -6 400 20Q200 8 0 20Z" fill="#1b4fa8"/></svg>
+<p class="app-slogan">Intervient là où vous avez besoin !</p>
+<img class="app-logo" src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1024%2Cheight=1024/image/556697885/48035976-b8fe-4568-84a6-8551ef55ee89.png" alt="FABIGO Déménagement &amp; Transport"></div></div><div class="w"><div class="in">
 </div></div></div>
 
 <section id="demenagement"><div class="w">
@@ -451,6 +530,10 @@ document.querySelectorAll('a[href="#accueil"]').forEach(function(a){a.addEventLi
 manualLockUntil=Date.now()+1500;
 window.scrollTo({top:0,behavior:'smooth'});
 var first=navLinks.find(function(l){return l.getAttribute('href')==='#accueil'});if(first)setActive(first,true)})});
+/* Accueil plein écran : hauteur = écran - en-tête */
+function setHdr(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--hdr',t.offsetHeight+'px')}
+setHdr();window.addEventListener('resize',setHdr);window.addEventListener('orientationchange',function(){setTimeout(setHdr,250)});window.addEventListener('load',setHdr);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(setHdr)}
 var sectionIds=['accueil','demenagement','livraisons','galerie','zone','contact'];
 var sections=sectionIds.map(function(id){return $(id)}).filter(Boolean);
 var ticking=false;
