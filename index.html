@@ -377,6 +377,35 @@ label{color:#10233f}
 .app-arc{height:10px}
 }
 
+
+/* Icônes musique + son dans l'en-tête (à côté de l'avis), panneau de choix sous l'en-tête */
+.icons button.mbtn{width:38px;height:38px;border-radius:50%;border:0;padding:0;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;box-shadow:0 5px 14px rgba(8,43,92,.18);-webkit-tap-highlight-color:transparent}
+.icons button.mbtn:hover{background:var(--prih)}
+#mute-btn .mut{display:none}#mute-btn.muted .son{display:none}#mute-btn.muted .mut{display:block}
+@media (max-width:1120px){.icons button.mbtn{width:34px;height:34px}}
+@media (orientation:landscape) and (max-height:560px){.icons a,.icons button.mbtn{width:31px;height:31px}.icons{gap:5px}.icons svg{width:16px;height:16px}}
+.music{position:fixed;z-index:55;right:max(12px,env(safe-area-inset-right,0px));top:calc(var(--hdr,100px) + env(safe-area-inset-top,0px) + 6px)}
+.music-panel{width:min(310px,calc(100vw - 24px));background:#fff;border-radius:16px;padding:8px;box-shadow:0 14px 36px rgba(8,43,92,.32);display:none;flex-direction:column;gap:6px}
+.music.open .music-panel{display:flex}
+.m-opt{display:flex;align-items:center;gap:10px;width:100%;padding:7px;border:2px solid transparent;border-radius:12px;background:transparent;text-align:left;cursor:pointer;font:inherit;color:#0a2a66;-webkit-tap-highlight-color:transparent}
+.m-opt img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:#d3e8fb}
+.m-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.m-txt b{font-size:.92rem;line-height:1.2}
+.m-txt small{font-size:.74rem;color:#5b6f8a;line-height:1.25;margin-top:2px}
+.m-opt.on{border-color:#2b6fd0;background:#eef5fd}
+.eq{display:none;align-items:flex-end;gap:2px;height:16px;flex:none;margin-right:4px}
+.m-opt.on .eq{display:flex}
+.eq u{display:block;width:3px;height:100%;background:#2b6fd0;border-radius:2px;transform-origin:bottom;animation:eqb .9s ease-in-out infinite}
+.eq u:nth-child(2){animation-delay:.25s}.eq u:nth-child(3){animation-delay:.5s}
+@keyframes eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.eq u{animation:none}}
+
+/* Paysage : menu un peu plus serré pour laisser la place aux icônes */
+@media (orientation:landscape) and (max-height:560px){
+.menu a{font-size:.6rem!important;gap:3px!important;padding:5px 3px!important;letter-spacing:-.01em}
+.menu a svg{width:14px!important;height:14px!important}
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:760px){.menu a svg{display:none}}
 </style>
 </head><body>
 <header class="top"><div class="w">
@@ -390,7 +419,7 @@ label{color:#10233f}
 <li><a href="#galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg><span>Galerie</span></a></li>
 <li><a href="#zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Zone d’intervention</span></a></li>
 <li><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact / Devis</span></a></li></ul></nav>
-<div class="icons"><a href="https://www.facebook.com/share/1ccaoko5ay/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="tel:0646880241" aria-label="Appeler"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="#zone" aria-label="Zone d’intervention"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></a><a href="#" data-google-review aria-label="Laisser un avis Google" title="Ajouter un avis Google (lien à renseigner)"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></a></div>
+<div class="icons"><a href="https://www.facebook.com/share/1ccaoko5ay/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="tel:0646880241" aria-label="Appeler"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="#zone" aria-label="Zone d’intervention"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></a><a href="#" data-google-review aria-label="Laisser un avis Google" title="Ajouter un avis Google (lien à renseigner)"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></a><button type="button" id="music-btn" class="mbtn" aria-label="Choisir la musique" aria-expanded="false" title="Musique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button><button type="button" id="mute-btn" class="mbtn" aria-label="Couper le son" title="Son"><svg class="son" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="mut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div>
 <label class="burger" for="mn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
 </div></header>
 
@@ -446,6 +475,12 @@ label{color:#10233f}
 <figure><div class="pic"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1200%2Cheight=1600/image/556704067/103031af-37d6-477a-8b50-70f7a8ec9008.jpg" alt="Photo galerie FABIGO 15" loading="lazy"></div></figure>
 </div></div></section>
 
+<div class="music" id="music">
+<div class="music-panel" id="music-panel" role="menu" aria-label="Choix de la musique">
+<button type="button" class="m-opt" data-i="0" role="menuitemradio"><img src="https://i.scdn.co/image/ab67616d0000b27382d05c17550c2fcfbc208e5a" alt="" width="52" height="52"><span class="m-txt"><b>You Are My High</b><small>Demon</small></span><i class="eq" aria-hidden="true"><u></u><u></u><u></u></i></button>
+<button type="button" class="m-opt" data-i="1" role="menuitemradio"><img src="https://i.scdn.co/image/ab67616d0000b2739b9b36b0e22870b9f542d937" alt="" width="52" height="52"><span class="m-txt"><b>Lose Yourself To Dance</b><small>Daft Punk feat. Pharrell Williams</small></span><i class="eq" aria-hidden="true"><u></u><u></u><u></u></i></button>
+</div>
+</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
 <button type="button" id="lightbox-close" aria-label="Fermer l’aperçu">&times;</button>
 <button type="button" class="lb-nav lb-prev" id="lightbox-prev" aria-label="Photo précédente">&#8249;</button>
@@ -572,17 +607,42 @@ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){if(dx<0)nextPhoto();else prev
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
 if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')nextPhoto();else if(e.key==='ArrowLeft')prevPhoto()});
 
-/* Musique de fond : 2 titres en boucle, volume très bas, avec le son (jamais en muet) */
-var MUSIC=['https://files.catbox.moe/9zd278.mp3','https://files.catbox.moe/2zkvo0.mp3'],mi=0,started=false;
-var bgm=new Audio();bgm.preload='auto';bgm.muted=false;bgm.volume=0.1;bgm.src=MUSIC[0];
-bgm.addEventListener('ended',function(){mi=(mi+1)%MUSIC.length;bgm.src=MUSIC[mi];bgm.muted=false;bgm.play().catch(function(){})});
+/* Musique de fond : choix entre 2 titres, titre en boucle, volume très bas. Infos affichées sur l'écran du téléphone (Media Session) */
+var TRACKS=[
+{src:'https://files.catbox.moe/9zd278.mp3',title:'You Are My High',artist:'Demon',cover:'https://i.scdn.co/image/ab67616d0000b27382d05c17550c2fcfbc208e5a'},
+{src:'https://files.catbox.moe/2zkvo0.mp3',title:'Lose Yourself To Dance',artist:'Daft Punk feat. Pharrell Williams',cover:'https://i.scdn.co/image/ab67616d0000b2739b9b36b0e22870b9f542d937'}];
+var cur=0,started=false;
+var bgm=new Audio();bgm.preload='auto';bgm.loop=true;bgm.muted=false;bgm.volume=0.1;bgm.src=TRACKS[0].src;
+var musicBox=$('music'),musicBtn=$('music-btn'),muteBtn=$('mute-btn'),opts=Array.from(document.querySelectorAll('.m-opt'));
+function markCur(){opts.forEach(function(o){o.classList.toggle('on',Number(o.dataset.i)===cur&&!bgm.paused)})}
+/* Media Session : titre, auteur et pochette sur l'écran verrouillé / la notification du téléphone */
+var ms=('mediaSession' in navigator)?navigator.mediaSession:null;
+function updateMedia(){if(!ms||typeof MediaMetadata==='undefined')return;var t=TRACKS[cur];
+try{ms.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:'FABIGO',artwork:[{src:t.cover,sizes:'640x640',type:'image/jpeg'}]})}catch(e){}}
+function mediaState(){if(ms)try{ms.playbackState=bgm.paused?'paused':'playing'}catch(e){}}
+bgm.addEventListener('play',function(){markCur();mediaState()});bgm.addEventListener('pause',function(){markCur();mediaState()});
+function playTrack(i){if(i!==cur){cur=i;bgm.src=TRACKS[i].src}updateMedia();
+var pr=bgm.play();if(pr&&pr.then){pr.then(function(){started=true;unbindFirst()}).catch(function(){})}markCur()}
+if(ms){
+try{ms.setActionHandler('play',function(){bgm.play().catch(function(){})});
+ms.setActionHandler('pause',function(){bgm.pause()});
+ms.setActionHandler('nexttrack',function(){playTrack((cur+1)%TRACKS.length)});
+ms.setActionHandler('previoustrack',function(){playTrack((cur-1+TRACKS.length)%TRACKS.length)})}catch(e){}}
+updateMedia();
+/* Démarrage : à l'ouverture sur l'accueil ; si le navigateur bloque le son, au 1er toucher SUR l'accueil (pas sur un lien du menu) */
 var firstEvents=['pointerup','touchend','click','keydown'];
-function unbindFirst(){firstEvents.forEach(function(ev){document.removeEventListener(ev,startMusic,true)})}
-function startMusic(){if(started)return;var pr=bgm.play();
-if(pr&&pr.then){pr.then(function(){started=true;unbindFirst()}).catch(function(){})}}
-firstEvents.forEach(function(ev){document.addEventListener(ev,startMusic,true)});
-startMusic();
-document.addEventListener('visibilitychange',function(){if(document.hidden){bgm.pause()}else if(started){bgm.play().catch(function(){})}});
+function unbindFirst(){firstEvents.forEach(function(ev){document.removeEventListener(ev,onFirst,true)})}
+function onFirst(e){if(started)return;
+var t=e.target;if(t&&t.closest&&t.closest('a,button,.menu,.top,.music,.lightbox,input,select,textarea,label'))return;
+if((window.scrollY||window.pageYOffset||0)>80)return;
+playTrack(cur)}
+firstEvents.forEach(function(ev){document.addEventListener(ev,onFirst,true)});
+var firstTry=bgm.play();if(firstTry&&firstTry.then){firstTry.then(function(){started=true;unbindFirst();markCur()}).catch(function(){})}
+function closeMusic(){musicBox.classList.remove('open');musicBtn.setAttribute('aria-expanded','false')}
+musicBtn.addEventListener('click',function(e){e.stopPropagation();var open=!musicBox.classList.contains('open');musicBox.classList.toggle('open',open);musicBtn.setAttribute('aria-expanded',open)});
+opts.forEach(function(o){o.addEventListener('click',function(e){e.stopPropagation();playTrack(Number(o.dataset.i));closeMusic()})});
+muteBtn.addEventListener('click',function(e){e.stopPropagation();bgm.muted=!bgm.muted;muteBtn.classList.toggle('muted',bgm.muted);muteBtn.setAttribute('aria-label',bgm.muted?'Remettre le son':'Couper le son')});
+document.addEventListener('click',function(e){if(musicBox.classList.contains('open')&&!musicBox.contains(e.target)&&!musicBtn.contains(e.target))closeMusic()});
 
 /* Lien avis Google à remplacer dès que vous l'avez */
 var GOOGLE_REVIEW_URL='#';
